@@ -29,7 +29,7 @@ Run it (in a Codespace, nothing installed locally):
     python helper.py --provider groq --lang yo
 
 ## Main findings
-- **OpenMinion 0.1.26 ignored the agent's `model` for Groq:** every request used the provider default `llama-3.3-70b-versatile` (HTTP 404 for this account). Reproduced with a local stand-in server; setting `providers.groq.model` fixes it.
+- **An unsupported config key was accepted silently:** our config put the model at `agents.<id>.model`, which OpenMinion does not support, so every Groq request used the default `llama-3.3-70b-versatile` (HTTP 404 for this account), with no warning. We reported it as a bug ([openminion#1303](https://github.com/openminion/openminion/issues/1303)); a maintainer pointed to the supported `agents.<id>.provider_config_overrides.model`, which we re-tested and now use.
 - **Waiting for human approval counts toward `timeout_seconds`**, ending a run with `TurnTimeoutError` at the prompt.
 - A real beginner's first hour: Windows "Python was not found", a one-letter typo, a Codespace stuck on "Setting up", and new terminals forgetting the virtual environment and key.
 - Yoruba output had underdots but almost no tone marks, matching published IrokoBench-era warnings. Not yet rated by a fluent speaker.
